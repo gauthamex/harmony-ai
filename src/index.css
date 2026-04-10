@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system tokens - all colors in HSL */
+
+@layer base {
+  :root {
+    --background: 215 30% 7%;
+    --foreground: 210 25% 96%;
+
+    --card: 220 24% 11%;
+    --card-foreground: 210 25% 96%;
+
+    --popover: 220 24% 11%;
+    --popover-foreground: 210 25% 96%;
+
+    --primary: 165 74% 44%;
+    --primary-foreground: 210 40% 8%;
+
+    --secondary: 220 19% 16%;
+    --secondary-foreground: 210 25% 96%;
+
+    --muted: 220 18% 16%;
+    --muted-foreground: 215 15% 67%;
+
+    --accent: 218 18% 20%;
+    --accent-foreground: 210 25% 96%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 219 18% 22%;
+    --input: 219 18% 22%;
+    --ring: 165 74% 44%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 31% 9%;
+    --sidebar-foreground: 215 16% 73%;
+    --sidebar-primary: 165 74% 44%;
+    --sidebar-primary-foreground: 210 40% 8%;
+    --sidebar-accent: 220 22% 14%;
+    --sidebar-accent-foreground: 210 25% 96%;
+    --sidebar-border: 220 19% 16%;
+    --sidebar-ring: 165 74% 44%;
+
+    --surface-hover: 219 20% 18%;
+    --surface-active: 219 20% 22%;
+    --player-bg: 220 30% 8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Manrope', system-ui, sans-serif;
+    background-image:
+      radial-gradient(circle at top left, hsl(165 74% 44% / 0.16), transparent 28%),
+      radial-gradient(circle at top right, hsl(198 75% 52% / 0.12), transparent 22%),
+      linear-gradient(180deg, hsl(220 30% 9%), hsl(215 30% 7%));
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  #root {
+    min-height: 100vh;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 18px hsl(165 74% 44% / 0.18); }
+  50% { box-shadow: 0 0 32px hsl(165 74% 44% / 0.32); }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
